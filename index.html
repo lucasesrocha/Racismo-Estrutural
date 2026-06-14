@@ -1,0 +1,1637 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Direito das Minorias e Racismo Estrutural</title>
+  <meta name="description" content="Material complementar sobre Racismo Estrutural e Direito das Minorias, baseado na obra de Silvio Almeida." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- ============================================================
+    ARQUIVO DE CONFIGURAÇÃO — EDITE AQUI PARA ALTERAR OS CONTEÚDOS
+    Todas as seções editáveis estão no bloco <script id="CONFIG">
+  ============================================================ -->
+
+  <style>
+    /* ── TOKENS ── */
+    :root {
+      --ink:      #0A1628;
+      --ink2:     #12243D;
+      --slate:    #1E2F45;
+      --cream:    #F7F3EE;
+      --paper:    #EDE8E0;
+      --red:      #C0392B;
+      --gold:     #C9961A;
+      --muted:    #8A9BB0;
+      --text:     #E8E2D9;
+      --card-bg:  #16253A;
+      --border:   rgba(255,255,255,0.08);
+      --radius:   12px;
+      --shadow:   0 4px 24px rgba(0,0,0,0.35);
+      --trans:    0.3s cubic-bezier(.4,0,.2,1);
+    }
+    [data-theme="light"] {
+      --ink:      #F7F3EE;
+      --ink2:     #EDE8E0;
+      --slate:    #DDD8D0;
+      --cream:    #0A1628;
+      --paper:    #12243D;
+      --text:     #1A2B42;
+      --card-bg:  #FAFAF8;
+      --border:   rgba(0,0,0,0.10);
+      --shadow:   0 4px 24px rgba(0,0,0,0.12);
+      --muted:    #556070;
+    }
+
+    /* ── RESET ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--ink);
+      color: var(--text);
+      transition: background var(--trans), color var(--trans);
+      overflow-x: hidden;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: var(--gold); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--ink2); }
+    ::-webkit-scrollbar-thumb { background: var(--red); border-radius: 3px; }
+
+    /* ── NAVIGATION ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(10,22,40,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 clamp(16px,4vw,40px);
+      height: 60px;
+      transition: background var(--trans);
+    }
+    [data-theme="light"] nav { background: rgba(247,243,238,0.92); }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: 1rem;
+      color: var(--cream);
+      letter-spacing: 0.02em;
+    }
+    .nav-logo span { color: var(--red); }
+    .nav-links {
+      display: flex; gap: 4px; list-style: none;
+    }
+    .nav-links a {
+      color: var(--text); font-size: 0.78rem; font-weight: 500;
+      padding: 6px 10px; border-radius: 6px;
+      transition: background var(--trans), color var(--trans);
+    }
+    .nav-links a:hover { background: var(--red); color: #fff; text-decoration: none; }
+    .nav-right { display: flex; align-items: center; gap: 8px; }
+    /* Search */
+    .nav-search {
+      display: flex; align-items: center;
+      background: var(--card-bg); border: 1px solid var(--border);
+      border-radius: 20px; padding: 4px 12px; gap: 6px;
+    }
+    .nav-search input {
+      background: none; border: none; outline: none;
+      color: var(--text); font-size: 0.78rem; width: 130px;
+    }
+    .nav-search input::placeholder { color: var(--muted); }
+    /* Theme toggle */
+    .theme-btn {
+      background: var(--card-bg); border: 1px solid var(--border);
+      color: var(--text); font-size: 1rem; cursor: pointer;
+      width: 36px; height: 36px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      transition: background var(--trans);
+    }
+    .theme-btn:hover { background: var(--red); color: #fff; border-color: var(--red); }
+    /* Hamburger */
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px; cursor: pointer;
+      padding: 6px; background: none; border: none;
+    }
+    .hamburger span {
+      display: block; width: 22px; height: 2px;
+      background: var(--text); border-radius: 2px; transition: var(--trans);
+    }
+
+    /* ── MOBILE NAV ── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .nav-search { display: none; }
+      .hamburger { display: flex; }
+      .nav-mobile {
+        position: fixed; top: 60px; left: 0; right: 0; bottom: 0;
+        background: var(--ink2); z-index: 99;
+        flex-direction: column; align-items: center;
+        justify-content: center; gap: 24px;
+        display: none;
+      }
+      .nav-mobile.open { display: flex; }
+      .nav-mobile a {
+        font-size: 1.3rem; color: var(--text); font-weight: 500;
+        padding: 12px 24px; border-radius: 8px;
+        transition: background var(--trans);
+      }
+      .nav-mobile a:hover { background: var(--red); color: #fff; text-decoration: none; }
+      .nav-mobile .mob-search {
+        display: flex; align-items: center;
+        background: var(--card-bg); border: 1px solid var(--border);
+        border-radius: 20px; padding: 8px 16px; gap: 8px; width: 80%;
+      }
+      .nav-mobile .mob-search input {
+        background: none; border: none; outline: none;
+        color: var(--text); font-size: 1rem; width: 100%;
+      }
+    }
+
+    /* ── SECTIONS ── */
+    section { padding: clamp(60px,8vw,100px) clamp(16px,5vw,80px); }
+    .section-label {
+      font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--red); font-weight: 600; margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 900; line-height: 1.15;
+      color: var(--cream);
+      margin-bottom: 16px;
+    }
+    .section-sub {
+      color: var(--muted); font-size: 1rem; line-height: 1.7;
+      max-width: 640px; margin-bottom: 48px;
+    }
+    .container { max-width: 1200px; margin: 0 auto; }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+      padding-top: 60px;
+      background: var(--ink);
+      text-align: center;
+    }
+    .hero-watermark {
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%,-50%);
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(60px, 15vw, 200px);
+      font-weight: 900;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(192,57,43,0.15);
+      white-space: nowrap; pointer-events: none;
+      user-select: none; letter-spacing: -0.02em;
+    }
+    .hero-inner {
+      position: relative; z-index: 2;
+      display: flex; flex-direction: column; align-items: center; gap: 28px;
+      max-width: 780px; padding: 0 16px;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(192,57,43,0.15); border: 1px solid rgba(192,57,43,0.4);
+      color: var(--red); font-size: 0.72rem; font-weight: 600;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      padding: 6px 14px; border-radius: 20px;
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 6vw, 4.5rem);
+      font-weight: 900; line-height: 1.1;
+      color: var(--cream);
+    }
+    .hero-title em { color: var(--red); font-style: normal; }
+    .hero-sub {
+      color: var(--muted); font-size: clamp(0.95rem, 2vw, 1.1rem);
+      line-height: 1.7; max-width: 560px;
+    }
+    .hero-img-wrap {
+      width: min(420px, 90%);
+      aspect-ratio: 4/3;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      background: var(--slate);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .hero-img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+    .hero-img-placeholder {
+      width: min(380px, 90%);
+      aspect-ratio: 4/3;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: linear-gradient(135deg, var(--ink2) 0%, var(--slate) 100%);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 4rem;
+    }
+    .hero-cta {
+      display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 12px 24px; border-radius: 8px; font-size: 0.9rem;
+      font-weight: 600; cursor: pointer; border: none;
+      transition: transform var(--trans), box-shadow var(--trans), background var(--trans);
+      text-decoration: none !important;
+    }
+    .btn-primary {
+      background: var(--red); color: #fff;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(192,57,43,0.4); color: #fff; }
+    .btn-outline {
+      background: transparent; color: var(--cream);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { background: var(--card-bg); transform: translateY(-2px); color: var(--cream); }
+    .scroll-hint {
+      margin-top: 12px; color: var(--muted); font-size: 0.8rem;
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+      animation: bounce 2s ease infinite;
+    }
+    @keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+
+    /* ── SOBRE A OBRA ── */
+    #sobre { background: var(--ink2); }
+    .obra-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px; align-items: start;
+    }
+    @media (max-width: 768px) { .obra-grid { grid-template-columns: 1fr; } }
+    .obra-book-cover {
+      border-radius: var(--radius);
+      overflow: hidden; box-shadow: var(--shadow);
+      aspect-ratio: 3/4;
+      background: linear-gradient(160deg, #1a1a2e 0%, #c0392b 100%);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 5rem;
+    }
+    .obra-book-cover img { width: 100%; height: 100%; object-fit: cover; }
+    .obra-text p { color: var(--muted); line-height: 1.8; margin-bottom: 16px; font-size: 0.97rem; }
+    .obra-text blockquote {
+      border-left: 3px solid var(--red); padding: 12px 20px;
+      background: rgba(192,57,43,0.08); border-radius: 0 8px 8px 0;
+      color: var(--cream); font-style: italic; font-size: 0.95rem;
+      line-height: 1.7; margin: 24px 0;
+    }
+
+    /* ── CONCEITOS ── */
+    #conceitos { background: var(--ink); }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .concept-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      transition: transform var(--trans), border-color var(--trans), box-shadow var(--trans);
+    }
+    .concept-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--red);
+      box-shadow: 0 8px 30px rgba(192,57,43,0.2);
+    }
+    .concept-icon {
+      font-size: 2rem; margin-bottom: 16px;
+    }
+    .concept-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem; color: var(--cream); margin-bottom: 10px;
+    }
+    .concept-card p { color: var(--muted); font-size: 0.92rem; line-height: 1.7; }
+    .concept-tag {
+      display: inline-block; margin-top: 14px;
+      background: rgba(192,57,43,0.15); color: var(--red);
+      font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em;
+      text-transform: uppercase; padding: 3px 10px; border-radius: 20px;
+    }
+
+    /* ── BIBLIOTECA ── */
+    #biblioteca { background: var(--ink2); }
+    .lib-tabs {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 36px;
+    }
+    .tab-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 16px; border-radius: 20px; font-size: 0.82rem;
+      font-weight: 600; cursor: pointer; border: 1px solid var(--border);
+      background: var(--card-bg); color: var(--muted);
+      transition: background var(--trans), color var(--trans), border-color var(--trans);
+    }
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--red); color: #fff; border-color: var(--red);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 0.3s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 20px;
+    }
+    .media-card {
+      background: var(--card-bg); border: 1px solid var(--border);
+      border-radius: var(--radius); overflow: hidden;
+      transition: transform var(--trans), box-shadow var(--trans);
+    }
+    .media-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .media-thumb {
+      width: 100%; aspect-ratio: 3/2; object-fit: cover;
+      background: var(--slate);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3rem; color: var(--muted);
+    }
+    .media-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .media-body { padding: 16px; }
+    .media-body h4 { color: var(--cream); font-size: 0.95rem; font-weight: 600; margin-bottom: 6px; }
+    .media-body p { color: var(--muted); font-size: 0.82rem; line-height: 1.6; margin-bottom: 14px; }
+    .media-body .author { color: var(--gold); font-size: 0.78rem; margin-bottom: 6px; }
+    .btn-sm {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--red); color: #fff; border: none;
+      padding: 7px 14px; border-radius: 6px; font-size: 0.78rem;
+      font-weight: 600; cursor: pointer; text-decoration: none !important;
+      transition: opacity var(--trans);
+    }
+    .btn-sm:hover { opacity: 0.85; color: #fff; }
+
+    /* ── TIMELINE ── */
+    #timeline { background: var(--ink); }
+    .tl-list { position: relative; padding-left: 32px; }
+    .tl-list::before {
+      content: ''; position: absolute; left: 10px; top: 0; bottom: 0;
+      width: 2px; background: linear-gradient(to bottom, var(--red), var(--gold));
+    }
+    .tl-item {
+      position: relative; margin-bottom: 36px;
+      animation: fadeIn 0.4s ease both;
+    }
+    .tl-dot {
+      position: absolute; left: -26px; top: 4px;
+      width: 14px; height: 14px; border-radius: 50%;
+      background: var(--red); border: 2px solid var(--ink);
+      box-shadow: 0 0 0 3px rgba(192,57,43,0.3);
+    }
+    .tl-year {
+      font-family: 'Playfair Display', serif;
+      color: var(--gold); font-size: 1rem; font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .tl-event {
+      font-size: 0.97rem; color: var(--cream); font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .tl-desc { color: var(--muted); font-size: 0.87rem; line-height: 1.6; }
+
+    /* ── CASOS ── */
+    #casos { background: var(--ink2); }
+    .casos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .caso-card {
+      background: var(--card-bg); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 28px;
+      border-left: 3px solid var(--red);
+      transition: transform var(--trans);
+    }
+    .caso-card:hover { transform: translateY(-4px); }
+    .caso-card h4 {
+      font-family: 'Playfair Display', serif;
+      color: var(--cream); font-size: 1.05rem; margin-bottom: 10px;
+    }
+    .caso-card p { color: var(--muted); font-size: 0.88rem; line-height: 1.7; }
+    .caso-area {
+      display: inline-block; margin-top: 12px;
+      background: rgba(201,150,26,0.15); color: var(--gold);
+      font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em;
+      text-transform: uppercase; padding: 3px 10px; border-radius: 20px;
+    }
+
+    /* ── QUIZ ── */
+    #quiz { background: var(--ink); }
+    .quiz-box {
+      max-width: 700px; margin: 0 auto;
+      background: var(--card-bg); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: clamp(24px,4vw,48px);
+    }
+    .quiz-progress-bar {
+      height: 4px; background: var(--slate); border-radius: 2px; margin-bottom: 32px;
+    }
+    .quiz-progress-fill {
+      height: 100%; background: var(--red); border-radius: 2px;
+      transition: width var(--trans);
+    }
+    .quiz-q-num { color: var(--muted); font-size: 0.8rem; margin-bottom: 8px; }
+    .quiz-question {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+      color: var(--cream); margin-bottom: 28px; line-height: 1.5;
+    }
+    .quiz-options { display: flex; flex-direction: column; gap: 10px; }
+    .quiz-opt {
+      background: var(--slate); border: 1px solid var(--border);
+      border-radius: 8px; padding: 14px 18px;
+      color: var(--text); font-size: 0.92rem; cursor: pointer;
+      transition: background var(--trans), border-color var(--trans);
+      text-align: left;
+    }
+    .quiz-opt:hover { background: var(--ink2); border-color: var(--red); }
+    .quiz-opt.correct { background: rgba(39,174,96,0.2); border-color: #27ae60; color: #27ae60; }
+    .quiz-opt.wrong { background: rgba(192,57,43,0.2); border-color: var(--red); color: var(--red); }
+    .quiz-opt.disabled { pointer-events: none; }
+    .quiz-feedback {
+      margin-top: 20px; padding: 14px 18px; border-radius: 8px;
+      font-size: 0.9rem; display: none; line-height: 1.6;
+    }
+    .quiz-feedback.show { display: block; }
+    .quiz-feedback.ok { background: rgba(39,174,96,0.1); color: #27ae60; border: 1px solid #27ae60; }
+    .quiz-feedback.fail { background: rgba(192,57,43,0.1); color: var(--red); border: 1px solid var(--red); }
+    .quiz-nav {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-top: 28px;
+    }
+    .quiz-score-box { text-align: center; }
+    .quiz-score-box .score-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 4rem; color: var(--gold); font-weight: 900;
+    }
+    .quiz-score-box p { color: var(--muted); }
+
+    /* ── GLOSSÁRIO ── */
+    #glossario { background: var(--ink2); }
+    .glossario-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .glossario-item {
+      background: var(--card-bg); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px 24px;
+      transition: border-color var(--trans);
+    }
+    .glossario-item:hover { border-color: var(--gold); }
+    .glossario-item dt {
+      color: var(--gold); font-weight: 700; font-size: 0.95rem;
+      margin-bottom: 6px; font-family: 'Playfair Display', serif;
+    }
+    .glossario-item dd { color: var(--muted); font-size: 0.87rem; line-height: 1.65; }
+
+    /* ── REFERÊNCIAS ── */
+    #referencias { background: var(--ink); }
+    .ref-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .ref-list li {
+      background: var(--card-bg); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 16px 20px;
+      color: var(--muted); font-size: 0.88rem; line-height: 1.6;
+    }
+    .ref-list li strong { color: var(--cream); }
+
+    /* ── SEARCH RESULTS ── */
+    #search-results {
+      position: fixed; top: 60px; left: 50%; transform: translateX(-50%);
+      width: min(600px, 95vw); z-index: 200;
+      background: var(--ink2); border: 1px solid var(--border);
+      border-radius: var(--radius); box-shadow: var(--shadow);
+      max-height: 400px; overflow-y: auto;
+      display: none; padding: 8px;
+    }
+    #search-results.open { display: block; }
+    .search-item {
+      padding: 12px 16px; border-radius: 8px; cursor: pointer;
+      display: flex; gap: 12px; align-items: flex-start;
+      transition: background var(--trans);
+    }
+    .search-item:hover { background: var(--card-bg); }
+    .search-item-icon { font-size: 1.2rem; margin-top: 1px; }
+    .search-item-title { color: var(--cream); font-size: 0.9rem; font-weight: 600; }
+    .search-item-sub { color: var(--muted); font-size: 0.78rem; }
+    .search-empty { padding: 20px; text-align: center; color: var(--muted); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--ink2);
+      border-top: 1px solid var(--border);
+      padding: 40px clamp(16px,5vw,80px);
+      text-align: center;
+    }
+    footer p { color: var(--muted); font-size: 0.85rem; line-height: 1.7; margin: 4px 0; }
+    footer strong { color: var(--cream); }
+
+    /* ── REVEAL ANIMATION ── */
+    .reveal {
+      opacity: 0; transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+<!-- ================================================================
+     NAVEGAÇÃO PRINCIPAL
+================================================================ -->
+<nav>
+  <div class="nav-logo">Direito &amp; <span>Raça</span></div>
+  <ul class="nav-links">
+    <li><a href="#sobre">Obra</a></li>
+    <li><a href="#conceitos">Conceitos</a></li>
+    <li><a href="#biblioteca">Biblioteca</a></li>
+    <li><a href="#timeline">Linha do Tempo</a></li>
+    <li><a href="#casos">Casos</a></li>
+    <li><a href="#quiz">Quiz</a></li>
+    <li><a href="#glossario">Glossário</a></li>
+    <li><a href="#referencias">Referências</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="nav-search">
+      <span>🔍</span>
+      <input type="text" id="searchInput" placeholder="Buscar..." autocomplete="off" />
+    </div>
+    <button class="theme-btn" id="themeBtn" title="Alternar tema">🌙</button>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Nav -->
+<div class="nav-mobile" id="mobileNav">
+  <div class="mob-search">
+    <span>🔍</span>
+    <input type="text" id="searchMobile" placeholder="Buscar..." autocomplete="off" />
+  </div>
+  <a href="#sobre" onclick="closeMobileNav()">📖 Obra</a>
+  <a href="#conceitos" onclick="closeMobileNav()">💡 Conceitos</a>
+  <a href="#biblioteca" onclick="closeMobileNav()">📚 Biblioteca</a>
+  <a href="#timeline" onclick="closeMobileNav()">📅 Linha do Tempo</a>
+  <a href="#casos" onclick="closeMobileNav()">⚖️ Casos</a>
+  <a href="#quiz" onclick="closeMobileNav()">🧠 Quiz</a>
+  <a href="#glossario" onclick="closeMobileNav()">📝 Glossário</a>
+  <a href="#referencias" onclick="closeMobileNav()">🔗 Referências</a>
+  <button class="theme-btn" id="themeBtnMob" style="width:auto;padding:10px 20px;border-radius:8px;">🌙 Alternar Tema</button>
+</div>
+
+<!-- Search Results Panel -->
+<div id="search-results"></div>
+
+<!-- ================================================================
+     HERO
+================================================================ -->
+<section id="hero">
+  <div class="hero-watermark" id="heroWatermark">ESTRUTURAL</div>
+  <div class="hero-inner">
+    <div class="hero-badge" id="heroBadge">⚖️ Material Complementar · Sociologia</div>
+    <h1 class="hero-title" id="heroTitle">Direito das Minorias e<br/><em>Racismo Estrutural</em></h1>
+    <p class="hero-sub" id="heroSub">Material de aprofundamento baseado na obra de Silvio Almeida, com foco nos capítulos <em>"Raça e Racismo"</em> e <em>"Racismo e Direito"</em>.</p>
+    <div class="hero-img-placeholder" id="heroImgWrap">📚</div>
+    <div class="hero-cta">
+      <a href="#conceitos" class="btn btn-primary">Explorar Conceitos</a>
+      <a href="#biblioteca" class="btn btn-outline">Ver Biblioteca</a>
+    </div>
+    <div class="scroll-hint">
+      <span style="font-size:0.75rem;color:var(--muted)">Role para explorar</span>
+      <span style="font-size:1.2rem">↓</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     SOBRE A OBRA
+================================================================ -->
+<section id="sobre">
+  <div class="container obra-grid reveal">
+    <div class="obra-book-cover" id="obraImgWrap">📕</div>
+    <div class="obra-text">
+      <p class="section-label">Sobre a Obra</p>
+      <h2 class="section-title" id="obraTitle">Racismo Estrutural</h2>
+      <div id="obraTextos"></div>
+      <blockquote id="obraQuote"></blockquote>
+      <p style="color:var(--muted);font-size:0.82rem;" id="obraAutor"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     CONCEITOS PRINCIPAIS
+================================================================ -->
+<section id="conceitos">
+  <div class="container">
+    <p class="section-label">Conceitos Principais</p>
+    <h2 class="section-title reveal">Fundamentos Teóricos</h2>
+    <p class="section-sub reveal">Compreenda os pilares conceituais que sustentam a análise do racismo estrutural e sua relação com o Direito.</p>
+    <div class="cards-grid" id="conceitosGrid"></div>
+  </div>
+</section>
+
+<!-- ================================================================
+     BIBLIOTECA MULTIMÍDIA
+================================================================ -->
+<section id="biblioteca">
+  <div class="container">
+    <p class="section-label">Biblioteca Multimídia</p>
+    <h2 class="section-title reveal">Recursos para aprofundamento</h2>
+    <p class="section-sub reveal">Livros, filmes, documentários, podcasts, obras de arte, músicas e muito mais — organizados por categoria.</p>
+    <div class="lib-tabs reveal" id="libTabs"></div>
+    <div id="libPanels"></div>
+  </div>
+</section>
+
+<!-- ================================================================
+     LINHA DO TEMPO
+================================================================ -->
+<section id="timeline">
+  <div class="container">
+    <p class="section-label">Linha do Tempo</p>
+    <h2 class="section-title reveal">Marcos Históricos</h2>
+    <p class="section-sub reveal">Eventos fundamentais na trajetória dos direitos da população negra no Brasil.</p>
+    <div class="tl-list" id="timelineList"></div>
+  </div>
+</section>
+
+<!-- ================================================================
+     CASOS E REFLEXÕES
+================================================================ -->
+<section id="casos">
+  <div class="container">
+    <p class="section-label">Casos e Reflexões</p>
+    <h2 class="section-title reveal">Racismo nas Instituições</h2>
+    <p class="section-sub reveal">Exemplos concretos de como o racismo estrutural opera no cotidiano das instituições brasileiras.</p>
+    <div class="casos-grid" id="casosGrid"></div>
+  </div>
+</section>
+
+<!-- ================================================================
+     QUIZ
+================================================================ -->
+<section id="quiz">
+  <div class="container">
+    <p class="section-label">Quiz Interativo</p>
+    <h2 class="section-title reveal">Teste seus Conhecimentos</h2>
+    <p class="section-sub reveal">Responda as perguntas a seguir e veja quanto você absorveu do conteúdo.</p>
+    <div class="quiz-box reveal" id="quizBox"></div>
+  </div>
+</section>
+
+<!-- ================================================================
+     GLOSSÁRIO
+================================================================ -->
+<section id="glossario">
+  <div class="container">
+    <p class="section-label">Glossário</p>
+    <h2 class="section-title reveal">Termos Essenciais</h2>
+    <p class="section-sub reveal">Definições rápidas dos principais conceitos abordados no material.</p>
+    <div class="glossario-grid" id="glossarioGrid"></div>
+  </div>
+</section>
+
+<!-- ================================================================
+     REFERÊNCIAS
+================================================================ -->
+<section id="referencias">
+  <div class="container">
+    <p class="section-label">Referências</p>
+    <h2 class="section-title reveal">Bibliografia</h2>
+    <ul class="ref-list reveal" id="refList"></ul>
+  </div>
+</section>
+
+<!-- ================================================================
+     RODAPÉ
+================================================================ -->
+<footer id="footerEl"></footer>
+
+
+<!-- ================================================================
+     ██████████████████████████████████████████████████████████████
+                     CONFIGURAÇÃO CENTRAL — EDITE AQUI
+     ██████████████████████████████████████████████████████████████
+     Altere os valores abaixo para modificar qualquer conteúdo
+     do site sem precisar mexer no HTML ou CSS.
+================================================================ -->
+<script id="CONFIG">
+// ┌─────────────────────────────────────────────────┐
+// │  CONFIGURAÇÃO DO SITE                           │
+// │  Edite este objeto para alterar os conteúdos.  │
+// └─────────────────────────────────────────────────┘
+const CONFIG = {
+
+  /* ─── HERO ─────────────────────────────────────── */
+  hero: {
+    badge: "Pensamento Sociológico e Jurídico",
+    title: "Direito das Minorias e <em>Racismo Estrutural</em>",
+    sub: `Material de aprofundamento baseado na obra de Silvio Almeida,
+          com foco nos capítulos <em>"Raça e Racismo"</em> e <em>"Racismo e Direito"</em>.`,
+    // Para usar uma imagem, substitua null pela URL: "https://exemplo.com/imagem.jpg"
+    image: "https://as2.ftcdn.net/v2/jpg/06/09/04/97/1000_F_609049780_JOiBpi7T3cZWQj5Tuie1kfHotE0lRwNw.jpg",
+    watermark: "ESTRUTURAL",
+  },
+
+  /* ─── SOBRE A OBRA ──────────────────────────────── */
+  obra: {
+    title: "Racismo Estrutural",
+    // Para capa do livro, substitua null pela URL da imagem
+    coverImage: "https://covers.openlibrary.org/b/id/13221281-L.jpg",
+    paragrafos: [
+      `Publicado em 2019 pela Editora Pólen, <strong>Racismo Estrutural</strong> de Silvio Almeida é uma obra fundamental para compreender como o racismo não é um fenômeno isolado de indivíduos preconceituosos, mas um elemento constitutivo da organização econômica e política da sociedade brasileira.`,
+      `Nos capítulos centrais — <em>"Raça e Racismo"</em> e <em>"Racismo e Direito"</em> — o autor demonstra que o Direito tanto pode ser um instrumento de reprodução das desigualdades raciais quanto uma ferramenta de combate a elas. O racismo se manifesta nas normas, nas instituições e nas relações sociais de modo sistemático.`,
+      `A obra analisa como categorias aparentemente neutras — como mérito, igualdade formal e legalidade — podem perpetuar estruturas de dominação racial quando desvinculadas de uma perspectiva histórica e material.`,
+    ],
+    quote: `"O racismo é uma decorrência da própria estrutura social, ou seja, do modo 'normal' com que se constituem as relações políticas, econômicas, jurídicas e até familiares, não sendo uma patologia social e nem um desarranjo institucional."`,
+    autor: "— Silvio Almeida, Racismo Estrutural (2019, p. 15)",
+  },
+
+  /* ─── CONCEITOS ─────────────────────────────────── */
+  conceitos: [
+    {
+      icon: "🧬",
+      titulo: "Raça",
+      texto: `Para Silvio Almeida, raça não é uma categoria biológica, mas uma construção social e histórica. É um conceito relacional, cujo significado varia conforme o contexto político e econômico de cada sociedade.`,
+      tag: "Fundamento",
+    },
+    {
+      icon: "⚠️",
+      titulo: "Racismo",
+      texto: `O racismo é uma forma sistemática de discriminação baseada na raça, que opera de forma individual (comportamentos), institucional (normas) e estrutural (processos históricos). Almeida critica as concepções que o reduzem ao preconceito individual.`,
+      tag: "Conceito Central",
+    },
+    {
+      icon: "🏛️",
+      titulo: "Racismo Estrutural",
+      texto: `O racismo estrutural é o modo pelo qual a dinâmica social reproduz desigualdades raciais independentemente da vontade dos indivíduos. Ele está inscrito nas instituições, na economia, nas leis e no imaginário social.`,
+      tag: "Tese Principal",
+    },
+    {
+      icon: "🔁",
+      titulo: "Racismo Institucional",
+      texto: `Trata-se da discriminação que ocorre no interior das instituições — polícia, judiciário, sistema de saúde, educação — mesmo sem intenção explícita de discriminar. As regras e práticas institucionais produzem resultados racialmente desiguais.`,
+      tag: "Forma de Racismo",
+    },
+    {
+      icon: "⚖️",
+      titulo: "Direito e Desigualdade Racial",
+      texto: `O Direito pode tanto legitimar como combater o racismo. A igualdade formal perante a lei, sem consideração das desigualdades históricas, pode perpetuar a exclusão. Daí a necessidade de políticas de ação afirmativa e leitura crítica do ordenamento jurídico.`,
+      tag: "Racismo e Direito",
+    },
+    {
+      icon: "🌐",
+      titulo: "Hegemonia e Ideologia",
+      texto: `Almeida dialoga com Gramsci para mostrar que o racismo estrutural se mantém por meio de consenso ideológico: naturaliza-se a desvantagem racial como "mérito" ou "cultura", tornando invisível o processo histórico de exploração.`,
+      tag: "Teoria Crítica",
+    },
+  ],
+
+  /* ─── BIBLIOTECA ─────────────────────────────────
+     Para ADICIONAR um item: copie um dos objetos e
+     altere os campos. Para REMOVER: delete o objeto.
+     link: URL do recurso externo
+     image: URL da imagem (ou null para usar emoji)
+  ─────────────────────────────────────────────────── */
+  biblioteca: {
+    livros: [
+      {
+        titulo: "Racismo Estrutural",
+        autor: "Silvio Almeida",
+        descricao: "Obra central do material. Analisa as dimensões individual, institucional e estrutural do racismo na sociedade brasileira.",
+        image: "https://covers.openlibrary.org/b/id/13221281-L.jpg", emoji: "📕",
+        link: "https://drive.google.com/file/d/1akz63Zmxby7aN3qrrNepQ2FTH_HQX156/view?usp=sharing",
+},
+{
+titulo: "Olhos D'água",
+        autor: "Conceição Evaristo",
+        descricao: "A obra de Conceição Evaristo é uma coletânea de contos que retrata a realidade da população negra brasileira, especialmente das mulheres, abordando temas como racismo, desigualdade social, violência e resistência. Se destaca pela linguagem poética e pela valorização das vivências e memórias afro-brasileiras.",
+        image: "https://books.google.com.br/books/content?id=Fne95xA4klkC&printsec=frontcover&img=1&zoom=1&imgtk=AFLRE71M9CruKl1BN5evcK2XOKwmUw_5pTV73dpEsXWMz5fKsOIkU5udoyKMrr0K01arARcl0pAJwxvB_IkbAeADEsg1sg1daA9WxnSt1Hb-L1hop7-yocwdwxax3P3VeGMpUBP2iYiS", emoji: "📕",
+        link: "https://drive.google.com/file/d/1BjEUyq5etPkIMgX-ortxKm5ybptBLxSq/view?usp=sharing",
+},
+{
+ titulo: "Quarto de Despejo",
+        autor: "Carolina Maria de Jesus",
+        descricao: "A obra é o diário de Carolina Maria de Jesus sobre sua vida na favela do Canindé. Retrata a fome, a pobreza e a desigualdade social no Brasil, oferecendo um relato real e impactante da vida das populações marginalizadas.",
+        image: "https://covers.openlibrary.org/b/id/15203400-L.jpg", emoji: "📕",
+        link: "https://drive.google.com/file/d/1uFaokUa51LMvD_NOBeMHPyUt0vsur9eN/view?usp=sharing",
+},
+{
+titulo: "O Genocídio do Negro Brasileiro",
+        autor: "Abdias Nascimento",
+        descricao: "Analisa como o racismo estrutural e a exclusão social afetam a população negra no Brasil. A obra de Abdias Nascimento denuncia desigualdades históricas e defende a valorização da identidade e dos direitos da população negra.",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQwAQHPD6z1HhbxM1NR6HsMuu0qYHg73uaQKA&s", emoji: "📕",
+        link: "https://drive.google.com/file/d/13shMZbGnICRNCK3PaAiF5xXY3mxJmcEd/view?usp=sharing",
+},
+{
+titulo: "Mulheres, Raça e Classe",
+        autor: "Angela Davis",
+        descricao: "A obra discute como gênero, raça e classe social se entrelaçam na produção das desigualdades. Angela Davis analisa a história das mulheres negras e a luta por direitos, defendendo uma visão mais ampla e inclusiva da justiça social.",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT3QaYq-kNyFRpVYhsV0v0gnfVhWxpZBc5pvA&s", emoji: "📕",
+        link: "https://drive.google.com/file/d/1uZhBPY3yLiztIGuYlqNbqJFaQvycum4D/view?usp=sharing",
+},
+{
+titulo: "O Povo Brasileiro: A formação e o sentido do Brasil",
+        autor: "Darcy Ribeiro",
+        descricao: "Perspectivas sobre como se formou a sociedade brasileira, abrangendo conceitos de raça.",
+        image: "https://covers.openlibrary.org/b/id/15132608-L.jpg", emoji: "📗",
+        link: "https://drive.google.com/file/d/1Ba_D7_SCF0Gf62KfkEz-kK3IXXyKL0rT/view?usp=sharing"
+},
+{
+titulo: "O Sol é Para Todos",
+        autor: "Harper Lee",
+        descricao: "Narra a história de uma família que enfrenta o preconceito racial em uma pequena cidade dos Estados Unidos.",
+        image: "https://covers.openlibrary.org/b/id/12394034-L.jpg", emoji: "📗",
+        link: "https://drive.google.com/file/d/1aIOWoeo05X0hkh_OFTSnSUpHOwAw8G2k/view?usp=sharing"
+      },
+      {
+        titulo: "Os Condenados da Terra",
+        autor: "Frabtz Fanon",
+        descricao: "Aborda os efeitos do colonialismo e a luta dos povos oprimidos por liberdade e autodeterminação.",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTLe4c6lK_X6DhvCL85IE2xjWMaYrPdux8b9epFfv_4bA&s=10", emoji: "📗",
+        link: "https://drive.google.com/file/d/1CLxhETNLUciDp2gimxKpwveVKd9TZ7l-/view?usp=sharing",
+},
+{
+titulo: "Pele Negra, Máscaras Brancas",
+        autor: "Frantz Fanon",
+        descricao: "Uma das obras mais importantes do psiquiatra e filósofo Frantz Fanon. No livro, o autor analisa os impactos psicológicos e sociais do racismo e do colonialismo sobre a população negra.",
+        image: "https://covers.openlibrary.org/b/id/14412759-L.jpg", emoji: "📗",
+        link: "https://drive.google.com/file/d/1AeOBk59EQX32RjMJ7Z_-wU2nLAzoGzpl/view?usp=sharing",
+
+      },
+      {
+        titulo: "Pequeno Manual Antirracista",
+        autor: "Djamila Ribeiro",
+        descricao: "Guia prático e teórico para compreensão e combate ao racismo no cotidiano.",
+        image: "https://covers.openlibrary.org/b/id/10835623-L.jpg", emoji: "📘",
+        link: "https://drive.google.com/file/d/1zZnC3FaEAEBHLGubcLe9u4PqXaHUubFP/view?usp=sharing",
+},
+{
+titulo: "Como o Racismo Criou o Brasil",
+        autor: "Jessé Souza",
+        descricao: "Explica como a escravidão e o racismo foram fundamentais na construção da sociedade brasileira.",
+        image: "https://covers.openlibrary.org/b/id/13872392-L.jpg", emoji: "📘",
+        link: "https://drive.google.com/file/d/1S1B53y4nrGrghksylMLsqWtCXa5gpWdW/view?usp=sharing",
+      },
+      {
+        titulo: "O que é Lugar de Fala?",
+        autor: "Djamila Ribeiro",
+        descricao: "Discute quem pode falar sobre racismo e opressão, e sob quais perspectivas.",
+        image: "https://covers.openlibrary.org/b/id/10863102-L.jpg", emoji: "📙",
+        link: "https://drive.google.com/file/d/1V-lYhh_1_VV8TtumKyfDv-7Ugw6fJzQv/view?usp=sharing",
+      },
+    ],
+    filmes: [
+      {
+        titulo: "Corra! (Get Out)",
+        sinopse: "Thriller que expõe como o racismo liberal e o 'daltonismo racial' operam de forma violenta, ainda que com aparência de cordialidade.",
+        image: "https://www.themoviedb.org/t/p/w1280/A0RoSZh8PEYJgDMgM2EV7Ycz3dR.jpg", emoji: "🎬",
+        link: "https://drive.google.com/file/d/1gd2la6nKGQ5w-vVjcSg1us0cThS6zhiC/view?usp=sharing",
+      },
+      {
+        titulo: "Infiltrado na Klan",
+        sinopse: "Baseado em fatos reais, narra a infiltração de um policial negro na Ku Klux Klan e as contradições do sistema judicial americano.",
+        image: "https://www.themoviedb.org/t/p/w1280/an1uqCR7gF1DWlSaoTKo6KcnIJ5.jpg", emoji: "🎬",
+        link: "https://vimeo.com/326115082?fl=pl&fe=sh",
+},
+{
+titulo: "Mergulho",
+        sinopse: "Durante os preparativos para um fim de semana na praia, os sentimentos de uma família preta vêm à tona com o retorno do filho mais velho, ausente há dez anos.",
+        image: "https://s3.amazonaws.com/festivaldorio/2023/site/peliculas/large2/mergulho_f01cor_2023110972.jpg", emoji: "🎬",
+        link: "https://telabrasil.cultura.gov.br/obra/338",
+},
+{
+titulo: "Tia Ciata",
+        sinopse: "O filme evidencia o protagonismo feminino negro a partir da trajetória de Tia Ciata, figura central na resistência cultural brasileira.",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQoX-AYMHTrvMUM2XaZb0tploAjERpMqJxRkX3liVHkNq8mPSfE", emoji: "🎬",
+        link: "https://telabrasil.cultura.gov.br/obra/313",
+      },
+{
+titulo: "Cabelo bom",
+        sinopse: "Como as mulheres negras são pressionadas esteticamente a se enquadrar em padrões pré estabelecidos? Cabelo Bom dá voz a três personagens que revelam a relação que constroem com seus cabelos crespos.",
+        image: "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcTww1_0ALCd5nxHvJp1FGVu23Htn8qRrVh8pTZ5mmdV4gwt6sFN", emoji: "🎬",
+        link: "https://telabrasil.cultura.gov.br/obra/336",
+},
+{
+titulo: "Dudu e o Lápis Cor da Pele",
+        sinopse: "Dúdú é um garoto negro. Em uma aula de artes, uma crise de identidade é despertada quando a professora pede que ele pinte um desenho com o lápis cor da pele.",
+        image: "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcSw2J6I-TzcfZsvfcIpfeahXAwbD4_rhMs9EWo8RHH7jMqjEKHz", emoji: "🎬",
+        link: "https://telabrasil.cultura.gov.br/obra/330",
+      },
+      {
+        titulo: "13ª Emenda",
+        sinopse: "Documentário que traça o paralelo entre a escravidão nos EUA e o sistema prisional moderno, demonstrando racismo estrutural nas leis.",
+        image: "https://www.themoviedb.org/t/p/w1280/3DVJArQJ3zSTvc34Bve0diIwTJz.jpg", emoji: "🎞️",
+        link: "https://www.netflix.com/title/80091741",
+      },
+{
+        titulo: "Django Livre",
+        sinopse: "Ambientado no sul dos Estados Unidos antes da Guerra Civil, acompanha um escravo liberto que se une a um caçador de recompensas alemão.",
+        image: "https://www.themoviedb.org/t/p/w1280/ar63Sx8jeqk0OOu2uchS477S2zE.jpg", emoji: "🎬",
+        link: "https://drive.google.com/file/d/1SljFin9vuOLU1jug8mpdH2lQCY-eZosB/view?usp=sharing",
+},
+
+    ],
+    documentarios: [
+      {
+        titulo: "Quanto Vale ou É Por Quilo?",
+        descricao: "Documentário brasileiro que compara a escravidão colonial com as ONGs contemporâneas, revelando a continuidade das relações raciais exploratórias.",
+        image: "https://m.media-amazon.com/images/M/MV5BODU0NThhYzYtYjUwMS00MTZhLWJlOGYtZTM2MjJjYWUxZDUyXkEyXkFqcGc@._V1_.jpg", emoji: "📹",
+        link: "https://youtu.be/EevEaEVe0-w?si=NvnPtoVSZo5vgZON",
+},
+{
+titulo: "Quilombos do século XXI",
+        descricao: "A TV Justiça resgata parte da história do Brasil com o documentário Quilombos do Século XXI.",
+        image: "https://i.ytimg.com/vi/CNhqvWJjGII/mqdefault.jpg", emoji: "📹",
+        link: "https://youtu.be/CNhqvWJjGII?si=QjO_2FZZgLu56mxt",
+},
+{
+titulo: "Menino 23",
+        descricao: "Investiga um caso real de jovens negros submetidos a condições análogas à escravidão por uma família simpatizante do nazismo.",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSSgN-cZqpwBGhEH3V23gWlsHORKyj8neH2kg&s", emoji: "📹",
+        link: "https://youtu.be/RkvcW2bamEs?si=xZtS3xKMxWHcoONu",
+
+
+      },
+      {
+        titulo: "Chacina nas Periferias",
+        descricao: "Documentário que explora como o racismo é responsável pelo extermínio da população negra e periférica?.",
+        image: "https://www.cartacapital.com.br/wp-content/uploads/2015/09/chacina-na-candelaria.jpg", emoji: "🎥",
+        link: "https://youtu.be/53rQggrAouI?si=Xl7-xeiZ_RWiubo_",
+      },
+    ],
+    videos: [
+      {
+        titulo: "Silvio Almeida — O que é Racismo Estrutural?",
+        descricao: "Palestra do próprio autor explicando os conceitos centrais da obra para o público geral.",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/02.01.2023_-_Posse_de_Silvio_Almeida%2C_Ministro_de_Estado_dos_Direitos_Humanos_e_Cidadania_%2852626896288%29_%28cropped%29.jpg/960px-02.01.2023_-_Posse_de_Silvio_Almeida%2C_Ministro_de_Estado_dos_Direitos_Humanos_e_Cidadania_%2852626896288%29_%28cropped%29.jpg", emoji: "▶️",
+        link: "https://youtu.be/PD4Ew5DIGrU?si=C4Z2aQWeWi3E8mjI",
+      },
+      {
+        titulo: "Djamila Ribeiro no TEDx",
+        descricao: "Conversa sobre lugar de fala, feminismo negro e direitos das minorias.",
+        image: "https://static.wixstatic.com/media/eca76d_cc2077f4a544481f9a5e85a49c467bd4~mv2.jpeg/v1/crop/x_153,y_0,w_344,h_476/fill/w_190,h_263,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/WhatsApp-Image-2019-06-04-at-14_42_24.jpeg", emoji: "▶️",
+        link: "https://youtu.be/6JEdZQUmdbc?si=oR_IwY7VoIJsd-i6",
+},
+{
+titulo: "Bluesman - Baco Exu do Blues",
+        descricao: "BLUESMAN, de Baco Exu do Blues, ressignifica a negritude e o blues como símbolos de resistência, liberdade e identidade negra através de um rap poético, político e visceral.",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS7us4cl8rB_EuUyLibgsEEFVO_Q7Aa0V9Q8Q&s", emoji: "▶️",
+        link: "https://youtu.be/-xFz8zZo-Dw?si=owpZpAdD9rcYWThp",
+},
+{
+titulo: "Basquiat: O maior nome da Arte Moderna",
+        descricao: "Basquiat é conhecido por ser o pintor negro mais importante de todos os tempos. Ele mudou a forma como a arte era vista e acima de tudo, entendida.  Com uma vida regada a problemas sociais, vícios em drogas, estresse e muito caos, Basquiat mudou o mundo e a forma como nós vemos e apreciamos a arte.",
+        image: "https://cdn.sanity.io/images/8uzch5mp/database/015c4ad911e9208c624d62402031dfd12fe03736-5542x5542.jpg?fit=max&auto=format&w=800&h=800", emoji: "▶️",
+        link: "https://youtu.be/nVPEMu0sF9A?si=o-SIDQjzIOHZAORL",
+
+      },
+    ],
+    podcasts: [
+      {
+        titulo: "Ética: Só para brancos - Ciência Suja",
+        descricao: "Uma das linhagens de célula mais usadas em pesquisas até hoje foi obtida ilegalmente de uma mulher negra com câncer. Amostras de sangue de indígenas foram vendidas sem autorização para fins de pesquisa. Homens e mulheres de populações marginalizadas foram usadas de cobaias para estudos sobre diferentes doenças e tratamentos.",
+        image: "https://pbcdn1.podbean.com/imglogo/ep-logo/pbblog12210908/T04E03_PELENEGRAMAQUINASBRANCAS_CAPAfinal.jpg", emoji: "🎙️",
+        link: "https://youtu.be/5z1ZRTtEr-g?si=DVse_7HOT9wIDGvn",
+      },
+      {
+        titulo: "Papo Preto: O que é feminismo negro?",
+        descricao: "Qual a importância de um feminismo direcionado às mulheres negras?.",
+        image: "https://i0.wp.com/revistacasacomum.com.br/wp-content/uploads/2022/04/ab6765630000ba8a725bf6c060b07d27bb509f12.jpg?fit=640%2C640&ssl=1", emoji: "🎙️",
+        link: "https://youtu.be/FD_ZPXuP9Kg?si=ROqrO6G7sJhyvQi_",
+},
+{
+titulo: "Racismo Ambiental - Vozes Negras Pelo Clima",
+        descricao: "Essas mulheres trazem suas vivências, lutas e potências na defesa de territórios, direitos e justiça socioambiental..",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRM3Svo4K6QePaUp8pMKsjrynZT8M1VCWxBkg&s", emoji: "🎙️",
+        link: "https://youtu.be/yzqed2Wb7Q8?si=aaXoyFsD3Vs2QLXU",
+},
+{
+titulo: "Racismo ambiental em Realengo - Ciência Suja",
+        descricao: "O racismo ambiental só é um conceito distante para quem não sofre com ele. A partir de um depoimento da ativista Liriel Farias, moradora do Realengo (RJ), e de falas da pesquisadora Valérias Bastos (PUC-Rio).",
+        image: "https://i.scdn.co/image/ab67656300005f1f9245b019923020d516b08334", emoji: "🎙️",
+        link: "https://youtu.be/Lm4HmstfAYI?si=owfRr8WEgQmq0SRY",
+
+      },
+    ],
+    musicas: [
+      {
+        titulo: "Racismo é Burrice — Gabriel O Pensador",
+        relacao: "Clássico do rap nacional que denuncia o racismo cotidiano e institucional de forma direta e irônica.",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Gabriel_O_Pensador_in_Los_Angeles_%282000%29._Photo_by_Ithaka_Darin_Pappas.jpg/960px-Gabriel_O_Pensador_in_Los_Angeles_%282000%29._Photo_by_Ithaka_Darin_Pappas.jpg", emoji: "🎵",
+        link: "https://youtu.be/c4lbIDBWr3g?si=FePWluHeJag-bHUn",
+},
+{
+titulo: "Conversa Com Uma Menina Branca - Djonga",
+relacao: "Música de Djonga que reflete sobre racismo, privilégios e desigualdades raciais no Brasil.",
+image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTjFUEZF2La8y3ccJ9uGnb8pR-gPBxB7D92eA&s",
+link: "https://youtu.be/K60JEbq-fQE?si=CZlEUrJ4b3EczSuq",
+},
+{
+titulo: "A Carne - Elza Soares",
+relacao: "Música que denuncia o racismo e as desigualdades enfrentadas pela população negra no Brasil.",
+image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRA1oX6pILK1EDnc_VZDYMePD5M1cRK-lpi6-jp7uDsse8fBSKLRCo-6xrC&s=10",
+link: "https://youtu.be/yktrUMoc1Xw?si=twwmwqgHxXES6qoB",
+},
+{
+titulo: "Eu Não Sou Racista - Nego Max",
+relacao: "Música que questiona e denuncia atitudes racistas muitas vezes disfarçadas de opiniões ou brincadeiras. Por meio de uma crítica direta e reflexiva, Nego Max convida o ouvinte a pensar sobre o racismo presente na sociedade brasileira.",
+image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTOReXphz7zoTqYUbDudy4WZg4G8GfSOf6hlBaYJbYyD2Er1K-q46VlCPLG&s=10",
+link: "https://youtu.be/v2DCHWp2XyA?si=oj5_ZTy4Oc4W7hYJ",
+},
+{
+titulo: "Vidas Negras Importam - Martinho da Vila",
+relacao: "É uma música que reforça a importância do combate ao racismo e da valorização da vida da população negra.",
+image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS5tH2AgfSn0IZrxFyvi70dno-UswjYzroqHWyHcp6WAlJgcH3ZBlABayoO&s=10",
+link: "https://youtu.be/-IusmZFN_4w?si=ClU4CsIxOtvXQ6Qg",
+},
+{
+titulo: "Boa Esperança - Emicida",
+relacao: "Narra uma série de barbáries que envolvem abusos físicos e emocionais contra os empregados domésticos de cor negra no Brasil.",
+image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQU79Xni0EZDJM3WJmIYqf8Ztp3YE_IuHIuBc0osfqzR5oK1STe9-RNmaPA&s=10",
+link: "https://youtu.be/AauVal4ODbE?si=3fN5r0ZcytQ-g4PW",
+
+},
+{
+titulo: "Criado Mudou - BaianaSystem",
+relacao: "A letra da música desconstrói a expressão criado-mudo, fazendo um duplo sentido com o trabalhador negro silenciado e invisibilizado historicamente.",
+image: "https://i.ytimg.com/vi/hMrnal6VpPM/sddefault.jpg",
+link: "https://youtu.be/hMrnal6VpPM?si=CF5GuFlGuc9RvLvi",
+},
+{
+titulo: "Etnia - Chico Science e Nação Zumbi",
+relacao: "A letra aborda a importância de reconhecer e valorizar a ancestralidade africana, combatendo o eurocentrismo e afirmando a força da cultura negra dentro da sociedade e do cotidiano brasileiro.",
+image: "https://novabrasilfm.com.br/app/uploads/2024/11/chico-science-nacao-zumbi.webp",
+link: "https://youtu.be/5H7LsN8ZRzQ?si=BwwN43NLAIKYhRFP",
+
+},
+{
+titulo: "Favela Vive 4 - ADL",
+relacao: "Música do grupo musical ADL que retrata a vida difícil da população periférica.",
+image: "https://i.ytimg.com/vi/SZ1H5lIOIuU/hqdefault.jpg?v=5fad946f",
+link: "https://youtu.be/SZ1H5lIOIuU?si=EqLUcNVs8eAXOWZ1",
+},
+{
+titulo: "I Lied To You - Sinners",
+relacao: "da trilha de Sinners, transforma dor, culpa e ancestralidade negra em um blues intenso e emocional sobre identidade, liberdade e herança cultural.",
+image: "https://external-preview.redd.it/sinners-submits-two-original-songs-for-oscars-i-lied-to-you-v0-9n2dz36ajBOy85PM7EzOvGOeGuf-agEwHcYhqydsdoo.jpeg?auto=webp&s=5ff29dfeec2457f2460cba383f411c759f81c2c1",
+link: "https://youtu.be/S7jo5Cr6WUA?si=wDPQ6mR5i_21wuwO",
+
+},
+{
+titulo: "KM2 - Ebony",
+relacao: "O álbum KM2, de Ebony, transforma vivências da Baixada Fluminense em um rap introspectivo, agressivo e vulnerável, misturando crítica social, identidade e experimentalismo sonoro.",
+image: "https://akamai.sscdn.co/letras/360x360/albuns/2/8/e/c/4785591775836078.jpg",
+link: "https://youtube.com/playlist?list=PLpaP-JYSHJBIBBCik33HnxY1XStldk0wp&si=P1Eeyr4JLtZMZW9a",
+      },
+      {
+        titulo: "Negro Drama — Racionais MC's",
+        relacao: "Uma das mais importantes músicas do rap brasileiro, retratando a violência do Estado e do mercado sobre a população negra periférica.",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Racionais_MC%27s_%2812198408356%29.jpg/960px-Racionais_MC%27s_%2812198408356%29.jpg", emoji: "🎵",
+        link: "https://youtu.be/u4lcUooNNLY?si=-ZdAOhKgTME2qJDG",
+       },
+     ],
+    obrasDeArte: [
+      {
+        titulo: "Negros no Porão do Navio",
+        descricao: "Obra de Johann Moritz Rugendas.",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ33krisw3BIsAXpUvto08Uqr6bvCXll2fZ_A&s",
+        emoji: "🎨",
+        link: "https://drive.google.com/file/d/1HpwrVG_R5IXr-_6KAAjt_k5bE_2NZjO-/view?usp=drive_link",
+},
+{
+titulo: "O Problema que Todos Vivemos",
+        descricao: "Obra de Norman Rockwell.",
+        image: "https://upload.wikimedia.org/wikipedia/pt/e/ed/The-problem-we-all-live-with-norman-rockwell.jpg",
+        emoji: "🎨",
+        link: "https://drive.google.com/file/d/1HMwrNGk5unfX3hWKPUX9pCtOZ2El3JE4/view?usp=sharing",
+},
+{
+titulo: "Mercado de Escarvos",
+        descricao: "Obra de Johann Moritz Rugendas.",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSC75gvvKqZOjxLonGe_tjfIM1JnH_D_GxsCQ&s",
+        emoji: "🎨",
+        link: "https://drive.google.com/file/d/1iigZYRGnRQBcck-jei7MIBd7TC_iHMTc/view?usp=drive_link",
+},
+{
+titulo: "3 de Maio de 1808",
+        descricao: "Obra de Francisco de Goya.",
+        image: "https://www.historiadasartes.com/wp-content/uploads/2015/10/15.11FuzilamentosGoya.jpg",
+        emoji: "🎨",
+        link: "https://drive.google.com/file/d/1RNGsvGLweguiTpViw1he_Vj3MFjwb0UB/view?usp=sharing",
+      },
+    ],
+  },
+
+  /* ─── LINHA DO TEMPO ─────────────────────────────── */
+  timeline: [
+    { ano: "1500–1888", evento: "Escravidão no Brasil", desc: "Cerca de 4 milhões de africanos foram escravizados e trazidos ao Brasil, o maior receptor de escravizados das Américas. A escravidão moldou estruturalmente a economia, a cultura e as relações sociais brasileiras." },
+    { ano: "1888", evento: "Lei Áurea", desc: "A abolição da escravatura ocorreu sem qualquer política de integração ou reparação. Os ex-escravizados foram deixados sem terras, educação ou suporte — base material do racismo estrutural contemporâneo." },
+    { ano: "1890", evento: "Criminalização da Capoeira e do Candomblé", desc: "O Código Penal de 1890 criminalizou práticas culturais afro-brasileiras, evidenciando como o Direito pode ser instrumento de racismo institucional." },
+    { ano: "1914–1945", evento: "Políticas de Branqueamento", desc: "O Estado brasileiro financiou a imigração europeia como projeto explícito de 'branqueamento' da população, excluindo os negros das políticas de trabalho formal." },
+    { ano: "1951", evento: "Lei Afonso Arinos", desc: "Primeira lei antirracismo do Brasil, que tipificou a discriminação racial como contravenção penal — mas com efetividade muito limitada na prática." },
+    { ano: "1988", evento: "Constituição Federal", desc: "A Constituição Cidadã declarou o racismo crime inafiançável e imprescritível (art. 5º, XLII) e estabeleceu o princípio da igualdade racial, abrindo espaço para políticas afirmativas." },
+    { ano: "1989", evento: "Lei Caó (nº 7.716/89)", desc: "Regulamentou o crime de racismo previsto na Constituição, com penas de reclusão. Marcos jurídicos fundamentais para o combate ao racismo institucional." },
+    { ano: "2003", evento: "Lei 10.639 — História Afro-Brasileira", desc: "Tornou obrigatório o ensino de história e cultura afro-brasileira nas escolas — fruto da pressão do movimento negro e reconhecimento do apagamento histórico." },
+    { ano: "2010", evento: "Estatuto da Igualdade Racial", desc: "Lei 12.288/2010 criou o Estatuto da Igualdade Racial, consolidando direitos e políticas de promoção da igualdade para a população negra brasileira." },
+    { ano: "2012", evento: "Cotas nas Universidades Federais", desc: "Lei 12.711/2012 estabeleceu cotas raciais e sociais nas universidades federais — um dos maiores exemplos de ação afirmativa e combate ao racismo estrutural no ensino superior." },
+    { ano: "2023", evento: "Ministério da Igualdade Racial", desc: "O governo federal recriou o Ministério da Igualdade Racial, sinalizando reconhecimento institucional da necessidade de políticas antirracistas coordenadas." },
+  ],
+
+  /* ─── CASOS E REFLEXÕES ─────────────────────────── */
+  casos: [
+    {
+      titulo: "Encarceramento em Massa",
+      texto: `A população negra representa mais de 67% das pessoas presas no Brasil (DEPEN, 2022), embora seja cerca de 56% da população total. Silvio Almeida aponta que o sistema penal opera como instrumento de controle racial, reproduzindo lógicas históricas de punição seletiva.`,
+      area: "Sistema Penal",
+    },
+    {
+      titulo: "Letalidade Policial",
+      texto: `Dados do Fórum Brasileiro de Segurança Pública mostram que 79% das vítimas de mortes decorrentes de intervenção policial são negras. Isso evidencia como instituições de segurança perpetuam o racismo estrutural por meio da violência seletiva.`,
+      area: "Segurança Pública",
+    },
+    {
+      titulo: "Desigualdade no Mercado de Trabalho",
+      texto: `Negros recebem, em média, 57% do salário de trabalhadores brancos com a mesma qualificação (IBGE, 2022). O Direito do Trabalho, sem políticas afirmativas, tende a cristalizar essas desigualdades.`,
+      area: "Trabalho",
+    },
+    {
+      titulo: "Acesso Diferenciado à Saúde",
+      texto: `Mulheres negras têm menor acesso a anestesia no parto, maior mortalidade materna e menor qualidade de atendimento — dados do próprio SUS que revelam o racismo institucional na saúde.`,
+      area: "Saúde",
+    },
+    {
+      titulo: "Representação no Poder Judiciário",
+      texto: `Em 2022, apenas 4,5% dos magistrados brasileiros se declaravam negros ou pardos, segundo o CNJ. A ausência de representatividade impacta decisões que afetam desproporcionalmente a população negra.`,
+      area: "Judiciário",
+    },
+    {
+      titulo: "Expulsão da Terra",
+      texto: `Comunidades quilombolas e povos indígenas têm seus territórios historicamente ameaçados por interpretações jurídicas restritivas. O Direito de Propriedade, sem perspectiva racial, serve à manutenção do status quo fundiário colonial.`,
+      area: "Direito à Terra",
+    },
+  ],
+
+  /* ─── QUIZ ──────────────────────────────────────── */
+  quiz: [
+    {
+      pergunta: "Para Silvio Almeida, raça é uma categoria...",
+      opcoes: [
+        "Biológica, com base na genética humana.",
+        "Social e histórica, construída politicamente.",
+        "Apenas cultural, sem impacto nas relações de poder.",
+        "Espiritual, ligada à ancestralidade.",
+      ],
+      correta: 1,
+      explicacao: "Almeida é explícito: raça não é realidade biológica, mas uma construção social e política que serve para organizar hierarquias de poder na sociedade.",
+    },
+    {
+      pergunta: "O racismo estrutural, segundo Almeida, difere do racismo individual porque...",
+      opcoes: [
+        "Ocorre apenas em contextos escolares e familiares.",
+        "É limitado a atos intencionais de discriminação.",
+        "Está inscrito na organização da sociedade, operando independentemente da intenção dos indivíduos.",
+        "Só pode ser comprovado com dados estatísticos.",
+      ],
+      correta: 2,
+      explicacao: "O racismo estrutural é sistêmico: opera nas instituições, na economia e nas leis, mesmo sem que os agentes individuais tenham consciência ou intenção de discriminar.",
+    },
+    {
+      pergunta: "O racismo institucional se manifesta quando...",
+      opcoes: [
+        "Um funcionário público ofende verbalmente uma pessoa negra.",
+        "As regras e práticas de uma instituição produzem resultados racialmente desiguais, mesmo sem discriminação explícita.",
+        "Uma empresa contrata apenas pessoas brancas intencionalmente.",
+        "Há cotas raciais em concursos públicos.",
+      ],
+      correta: 1,
+      explicacao: "O racismo institucional não exige intenção: ocorre quando as práticas e normas institucionais reproduzem desigualdades raciais como resultado de sua lógica de funcionamento.",
+    },
+    {
+      pergunta: "Qual a crítica de Almeida à igualdade formal perante a lei?",
+      opcoes: [
+        "Que as leis brasileiras são racistas em seu texto literal.",
+        "Que a igualdade formal ignora as desigualdades históricas e pode perpetuar a exclusão racial.",
+        "Que o Brasil não possui leis antirracismo.",
+        "Que a desigualdade racial é inevitável.",
+      ],
+      correta: 1,
+      explicacao: "Para Almeida, tratar igualmente quem está em situação desigual perpetua a injustiça. A igualdade formal, sem correção das desigualdades históricas, favorece os já privilegiados.",
+    },
+    {
+      pergunta: "A Lei Áurea de 1888 é relevante para o debate do racismo estrutural porque...",
+      opcoes: [
+        "Garantiu terras e educação para os ex-escravizados.",
+        "Aboliu a escravidão sem qualquer política de integração ou reparação.",
+        "Criou cotas raciais nas universidades.",
+        "Foi considerada inconstitucional pela época.",
+      ],
+      correta: 1,
+      explicacao: "A abolição sem reparação é apontada como momento fundador do racismo estrutural contemporâneo: os ex-escravizados foram liberados sem recursos, perpetuando a exclusão social e econômica.",
+    },
+    {
+      pergunta: "O que é 'daltonismo racial', conceito usado para criticar certas posições políticas?",
+      opcoes: [
+        "Uma condição médica que afeta a visão de pessoas negras.",
+        "A postura de ignorar a raça nas análises sociais, como se isso fosse neutro.",
+        "Uma política de cotas para daltônicos.",
+        "Um movimento que defende o fim das categorias raciais nas estatísticas.",
+      ],
+      correta: 1,
+      explicacao: "O 'daltonismo racial' é a postura de fingir não ver raça — o que, na prática, beneficia quem já está em posição privilegiada e invisibiliza as desigualdades raciais.",
+    },
+  ],
+
+  /* ─── GLOSSÁRIO ──────────────────────────────────── */
+  glossario: [
+    { termo: "Raça", def: "Categoria política e social historicamente construída para organizar hierarquias de poder com base em características físicas ou culturais atribuídas a grupos populacionais." },
+    { termo: "Racismo", def: "Sistema de discriminação sistemática baseado na raça, que se manifesta em dimensões individual, institucional e estrutural." },
+    { termo: "Racismo Estrutural", def: "Modo pelo qual o racismo se inscreve na organização econômica, política e jurídica da sociedade, operando mesmo sem intenção discriminatória dos sujeitos." },
+    { termo: "Racismo Institucional", def: "Discriminação que ocorre nas práticas e normas das instituições (polícia, judiciário, saúde), produzindo resultados desiguais para grupos raciais." },
+    { termo: "Ação Afirmativa", def: "Política que visa corrigir desvantagens históricas de grupos discriminados por meio de medidas compensatórias (cotas, reservas, benefícios)." },
+    { termo: "Igualdade Formal", def: "Princípio que garante tratamento igual perante a lei, sem considerar as desigualdades materiais e históricas preexistentes." },
+    { termo: "Igualdade Material", def: "Conceito que exige tratamento diferenciado para quem está em situação de desvantagem, visando resultados efetivamente igualitários." },
+    { termo: "Interseccionalidade", def: "Conceito que analisa como diferentes formas de opressão (raça, gênero, classe) se combinam e potencializam mutuamente." },
+    { termo: "Lugar de Fala", def: "Posição social a partir da qual o sujeito produz conhecimento e discurso, influenciada por sua experiência com privilégios ou opressões." },
+    { termo: "Branqueamento", def: "Política e ideologia que valorizava a miscigenação como forma de 'branquear' a população brasileira, adotada como política de Estado nas primeiras décadas do século XX." },
+    { termo: "Quilombola", def: "Membro de comunidade remanescente de quilombo, que tem direito constitucional ao reconhecimento e titulação de suas terras (art. 68, ADCT/CF88)." },
+    { termo: "Necropolítica", def: "Conceito de Achille Mbembe que descreve o poder do Estado de decidir quem pode viver e quem deve morrer, aplicado à análise da violência racial." },
+  ],
+
+  /* ─── REFERÊNCIAS ───────────────────────────────── */
+  referencias: [
+    `<strong>ALMEIDA, Silvio Luiz de.</strong> <em>Racismo Estrutural.</em> São Paulo: Editora Pólen, 2019. (Coleção Feminismos Plurais, coord. Djamila Ribeiro).`,
+    `<strong>BRASIL.</strong> <em>Constituição da República Federativa do Brasil de 1988.</em> Brasília: Senado Federal, 1988.`,
+    `<strong>BRASIL.</strong> Lei nº 7.716, de 5 de janeiro de 1989. Define os crimes resultantes de preconceito de raça ou de cor. <em>Diário Oficial da União</em>, Brasília, 1989.`,
+    `<strong>BRASIL.</strong> Lei nº 10.639, de 9 de janeiro de 2003. Estabelece as diretrizes e bases da educação nacional. <em>Diário Oficial da União</em>, Brasília, 2003.`,
+    `<strong>BRASIL.</strong> Lei nº 12.288, de 20 de julho de 2010. Institui o Estatuto da Igualdade Racial. <em>Diário Oficial da União</em>, Brasília, 2010.`,
+    `<strong>BRASIL.</strong> Lei nº 12.711, de 29 de agosto de 2012. Dispõe sobre o ingresso nas universidades federais. <em>Diário Oficial da União</em>, Brasília, 2012.`,
+    `<strong>FÓRUM BRASILEIRO DE SEGURANÇA PÚBLICA.</strong> <em>Anuário Brasileiro de Segurança Pública 2023.</em> São Paulo: FBSP, 2023.`,
+    `<strong>IBGE.</strong> <em>Desigualdades Sociais por Cor ou Raça no Brasil.</em> Rio de Janeiro: IBGE, 2022.`,
+    `<strong>MBEMBE, Achille.</strong> <em>Necropolítica.</em> São Paulo: n-1 edições, 2018.`,
+    `<strong>RIBEIRO, Djamila.</strong> <em>Pequeno Manual Antirracista.</em> São Paulo: Companhia das Letras, 2019.`,
+    `<strong>RIBEIRO, Djamila.</strong> <em>O que é Lugar de Fala?</em> São Paulo: Sujeito Radical, 2017.`,
+    `<strong>RIBEIRO, Darcy.</strong> <em>O Povo Brasileiro.</em> São Paulo: Global Editora, 2015.`,
+  ],
+
+  /* ─── RODAPÉ ─────────────────────────────────────── */
+  rodape: {
+    disciplina: "Pensamento Sociológico e Jurídico — Universidade Federal do Oeste da Bahia",
+    integrantes: [
+      // Adicione ou remova nomes aqui:
+      "Lucas Rocha",
+      "Oscar Cordeiro",
+      "Ana Carolina",
+"João Victor",
+"Emanuelle Rodrigues",
+    ],
+    turma: "Turma: TXVI — Semestre: 2026.1",
+    nota: "BBMP",
+    ano: new Date().getFullYear(),
+  },
+
+}; // ← FIM DO CONFIG
+</script>
+
+<!-- ================================================================
+     JAVASCRIPT — LÓGICA E RENDERIZAÇÃO
+     (Não é necessário editar abaixo, a menos que queira mudar
+     comportamentos do site, não apenas conteúdos.)
+================================================================ -->
+<script>
+// ── TEMA ────────────────────────────────────────────
+const themeBtn = document.getElementById('themeBtn');
+const themeBtnMob = document.getElementById('themeBtnMob');
+function setTheme(t) {
+  document.documentElement.setAttribute('data-theme', t);
+  localStorage.setItem('theme', t);
+  const icon = t === 'light' ? '🌙' : '☀️';
+  themeBtn.textContent = icon;
+  if (themeBtnMob) themeBtnMob.textContent = icon + ' Alternar Tema';
+}
+const savedTheme = localStorage.getItem('theme') || 'dark';
+setTheme(savedTheme);
+themeBtn.addEventListener('click', () => {
+  setTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+});
+if (themeBtnMob) themeBtnMob.addEventListener('click', () => {
+  setTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+});
+
+// ── HAMBURGER ───────────────────────────────────────
+const ham = document.getElementById('hamburger');
+const mobileNav = document.getElementById('mobileNav');
+ham.addEventListener('click', () => {
+  mobileNav.classList.toggle('open');
+});
+function closeMobileNav() { mobileNav.classList.remove('open'); }
+
+// ── HERO ────────────────────────────────────────────
+document.getElementById('heroBadge').textContent = CONFIG.hero.badge;
+document.getElementById('heroTitle').innerHTML = CONFIG.hero.title;
+document.getElementById('heroSub').innerHTML = CONFIG.hero.sub;
+document.getElementById('heroWatermark').textContent = CONFIG.hero.watermark;
+if (CONFIG.hero.image) {
+  const wrap = document.getElementById('heroImgWrap');
+  wrap.className = 'hero-img-wrap';
+  wrap.innerHTML = `<img src="${CONFIG.hero.image}" alt="Imagem de destaque" class="hero-img" />`;
+}
+
+// ── OBRA ────────────────────────────────────────────
+document.getElementById('obraTitle').textContent = CONFIG.obra.title;
+document.getElementById('obraQuote').textContent = CONFIG.obra.quote;
+document.getElementById('obraAutor').textContent = CONFIG.obra.autor;
+const obraTextos = document.getElementById('obraTextos');
+CONFIG.obra.paragrafos.forEach(p => {
+  const el = document.createElement('p');
+  el.innerHTML = p;
+  obraTextos.appendChild(el);
+});
+if (CONFIG.obra.coverImage) {
+  const wrap = document.getElementById('obraImgWrap');
+  wrap.innerHTML = `<img src="${CONFIG.obra.coverImage}" alt="Capa do livro" />`;
+}
+
+// ── CONCEITOS ───────────────────────────────────────
+const conceitosGrid = document.getElementById('conceitosGrid');
+CONFIG.conceitos.forEach((c, i) => {
+  const card = document.createElement('div');
+  card.className = 'concept-card reveal';
+  card.style.transitionDelay = `${i * 0.07}s`;
+  card.innerHTML = `
+    <div class="concept-icon">${c.icon}</div>
+    <h3>${c.titulo}</h3>
+    <p>${c.texto}</p>
+    <span class="concept-tag">${c.tag}</span>
+  `;
+  conceitosGrid.appendChild(card);
+});
+
+// ── BIBLIOTECA ──────────────────────────────────────
+const tabConfig = [
+  { key: 'livros',        label: '📚 Livros',          fields: { titulo: 'titulo', sub: 'autor', desc: 'descricao' } },
+  { key: 'filmes',        label: '🎬 Filmes',           fields: { titulo: 'titulo', sub: null,   desc: 'sinopse' } },
+  { key: 'documentarios', label: '🎥 Documentários',    fields: { titulo: 'titulo', sub: null,   desc: 'descricao' } },
+  { key: 'videos',        label: '▶️ Vídeos',           fields: { titulo: 'titulo', sub: null,   desc: 'descricao' } },
+  { key: 'podcasts',      label: '🎙️ Podcasts',         fields: { titulo: 'titulo', sub: null,   desc: 'descricao' } },
+  { key: 'musicas',       label: '🎵 Músicas',          fields: { titulo: 'titulo', sub: null,   desc: 'relacao'   } },
+  { key: 'obrasDeArte',   label: '🎨 Obras de Arte',    fields: { titulo: 'titulo', sub: null,   desc: 'descricao' } },
+];
+const libTabs = document.getElementById('libTabs');
+const libPanels = document.getElementById('libPanels');
+
+tabConfig.forEach((t, idx) => {
+  // Tab button
+  const btn = document.createElement('button');
+  btn.className = 'tab-btn' + (idx === 0 ? ' active' : '');
+  btn.textContent = t.label;
+  btn.dataset.tab = t.key;
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('panel-' + t.key).classList.add('active');
+  });
+  libTabs.appendChild(btn);
+
+  // Panel
+  const panel = document.createElement('div');
+  panel.className = 'tab-panel' + (idx === 0 ? ' active' : '');
+  panel.id = 'panel-' + t.key;
+  const grid = document.createElement('div');
+  grid.className = 'media-grid';
+  const items = CONFIG.biblioteca[t.key] || [];
+  items.forEach(item => {
+    const card = document.createElement('div');
+    card.className = 'media-card';
+    card.dataset.search = (item.titulo || '') + ' ' + (item.autor || '') + ' ' + (item.descricao || item.sinopse || item.relacao || '');
+    const thumbContent = item.image
+      ? `<img src="${item.image}" alt="${item.titulo}" loading="lazy" />`
+      : item.emoji || '📄';
+    const authorHTML = item.autor ? `<p class="author">✍️ ${item.autor}</p>` : '';
+    const descText = item.descricao || item.sinopse || item.relacao || '';
+    card.innerHTML = `
+      <div class="media-thumb">${thumbContent}</div>
+      <div class="media-body">
+        ${authorHTML}
+        <h4>${item.titulo}</h4>
+        <p>${descText}</p>
+        <a href="${item.link}" target="_blank" rel="noopener" class="btn-sm">🔗 Acessar</a>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+  panel.appendChild(grid);
+  libPanels.appendChild(panel);
+});
+
+// ── TIMELINE ────────────────────────────────────────
+const tlList = document.getElementById('timelineList');
+CONFIG.timeline.forEach((t, i) => {
+  const el = document.createElement('div');
+  el.className = 'tl-item reveal';
+  el.style.transitionDelay = `${i * 0.06}s`;
+  el.innerHTML = `
+    <div class="tl-dot"></div>
+    <div class="tl-year">${t.ano}</div>
+    <div class="tl-event">${t.evento}</div>
+    <div class="tl-desc">${t.desc}</div>
+  `;
+  tlList.appendChild(el);
+});
+
+// ── CASOS ───────────────────────────────────────────
+const casosGrid = document.getElementById('casosGrid');
+CONFIG.casos.forEach((c, i) => {
+  const card = document.createElement('div');
+  card.className = 'caso-card reveal';
+  card.style.transitionDelay = `${i * 0.07}s`;
+  card.innerHTML = `
+    <h4>${c.titulo}</h4>
+    <p>${c.texto}</p>
+    <span class="caso-area">${c.area}</span>
+  `;
+  casosGrid.appendChild(card);
+});
+
+// ── QUIZ ────────────────────────────────────────────
+let qIdx = 0, score = 0;
+const quizBox = document.getElementById('quizBox');
+function renderQuiz() {
+  if (qIdx >= CONFIG.quiz.length) {
+    renderScore();
+    return;
+  }
+  const q = CONFIG.quiz[qIdx];
+  const pct = Math.round((qIdx / CONFIG.quiz.length) * 100);
+  quizBox.innerHTML = `
+    <div class="quiz-progress-bar"><div class="quiz-progress-fill" style="width:${pct}%"></div></div>
+    <div class="quiz-q-num">Pergunta ${qIdx + 1} de ${CONFIG.quiz.length}</div>
+    <div class="quiz-question">${q.pergunta}</div>
+    <div class="quiz-options" id="quizOpts">
+      ${q.opcoes.map((o, i) => `<button class="quiz-opt" data-idx="${i}">${o}</button>`).join('')}
+    </div>
+    <div class="quiz-feedback" id="quizFeedback"></div>
+    <div class="quiz-nav">
+      <span style="color:var(--muted);font-size:0.8rem">Pontuação: ${score}</span>
+      <button class="btn btn-primary" id="quizNext" style="display:none">Próxima →</button>
+    </div>
+  `;
+  document.querySelectorAll('.quiz-opt').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const chosen = parseInt(btn.dataset.idx);
+      document.querySelectorAll('.quiz-opt').forEach(b => b.classList.add('disabled'));
+      const fb = document.getElementById('quizFeedback');
+      if (chosen === q.correta) {
+        btn.classList.add('correct');
+        score++;
+        fb.textContent = '✅ Correto! ' + q.explicacao;
+        fb.className = 'quiz-feedback show ok';
+      } else {
+        btn.classList.add('wrong');
+        document.querySelectorAll('.quiz-opt')[q.correta].classList.add('correct');
+        fb.textContent = '❌ Incorreto. ' + q.explicacao;
+        fb.className = 'quiz-feedback show fail';
+      }
+      document.getElementById('quizNext').style.display = 'inline-flex';
+    });
+  });
+  document.getElementById('quizNext')?.addEventListener('click', () => {
+    qIdx++;
+    renderQuiz();
+  });
+}
+function renderScore() {
+  const pct = Math.round((score / CONFIG.quiz.length) * 100);
+  const msg = pct >= 80 ? '🎉 Excelente domínio do conteúdo!' :
+              pct >= 50 ? '👍 Bom resultado! Vale revisar alguns pontos.' :
+              '📖 Revise o material e tente novamente.';
+  quizBox.innerHTML = `
+    <div class="quiz-score-box">
+      <div class="quiz-progress-bar"><div class="quiz-progress-fill" style="width:100%"></div></div>
+      <div class="score-num">${score}/${CONFIG.quiz.length}</div>
+      <p style="font-size:1.1rem;color:var(--cream);margin:8px 0">${msg}</p>
+      <p style="color:var(--muted);margin-bottom:28px">Você acertou ${pct}% das questões.</p>
+      <button class="btn btn-primary" onclick="qIdx=0;score=0;renderQuiz()">🔄 Tentar Novamente</button>
+    </div>
+  `;
+}
+renderQuiz();
+
+// ── GLOSSÁRIO ───────────────────────────────────────
+const glossGrid = document.getElementById('glossarioGrid');
+CONFIG.glossario.forEach((g, i) => {
+  const el = document.createElement('dl');
+  el.className = 'glossario-item reveal';
+  el.style.transitionDelay = `${i * 0.04}s`;
+  el.innerHTML = `<dt>${g.termo}</dt><dd>${g.def}</dd>`;
+  glossGrid.appendChild(el);
+});
+
+// ── REFERÊNCIAS ─────────────────────────────────────
+const refList = document.getElementById('refList');
+CONFIG.referencias.forEach(r => {
+  const li = document.createElement('li');
+  li.innerHTML = r;
+  refList.appendChild(li);
+});
+
+// ── RODAPÉ ──────────────────────────────────────────
+const footer = document.getElementById('footerEl');
+const { disciplina, integrantes, turma, nota, ano } = CONFIG.rodape;
+footer.innerHTML = `
+  <p><strong>Direito das Minorias e Racismo Estrutural</strong></p>
+  <p>${disciplina} · ${turma}</p>
+  <p>Integrantes: <strong>${integrantes.join(' · ')}</strong></p>
+  <p style="margin-top:12px;font-size:0.78rem">${nota}</p>
+  <p style="margin-top:8px;font-size:0.75rem;color:var(--muted)">💙❤️🤍</p>
+`;
+
+// ── BUSCA ───────────────────────────────────────────
+const searchInput = document.getElementById('searchInput');
+const searchMobile = document.getElementById('searchMobile');
+const resultsPanel = document.getElementById('search-results');
+
+// Build search index
+const searchIndex = [];
+CONFIG.conceitos.forEach(c => {
+  searchIndex.push({ icon: c.icon, title: c.titulo, sub: 'Conceito · ' + c.tag, section: '#conceitos', text: c.texto });
+});
+Object.keys(CONFIG.biblioteca).forEach(cat => {
+  CONFIG.biblioteca[cat].forEach(item => {
+    searchIndex.push({
+      icon: item.emoji || '📄',
+      title: item.titulo,
+      sub: 'Biblioteca · ' + cat,
+      section: '#biblioteca',
+      text: item.descricao || item.sinopse || item.relacao || '',
+    });
+  });
+});
+CONFIG.glossario.forEach(g => {
+  searchIndex.push({ icon: '📝', title: g.termo, sub: 'Glossário', section: '#glossario', text: g.def });
+});
+
+function doSearch(q) {
+  if (!q.trim()) { resultsPanel.classList.remove('open'); return; }
+  const ql = q.toLowerCase();
+  const hits = searchIndex.filter(i =>
+    i.title.toLowerCase().includes(ql) || (i.text || '').toLowerCase().includes(ql)
+  ).slice(0, 8);
+  if (hits.length === 0) {
+    resultsPanel.innerHTML = `<p class="search-empty">Nenhum resultado para "<strong>${q}</strong>"</p>`;
+  } else {
+    resultsPanel.innerHTML = hits.map(h => `
+      <a href="${h.section}" class="search-item" onclick="resultsPanel.classList.remove('open');closeMobileNav()">
+        <span class="search-item-icon">${h.icon}</span>
+        <div>
+          <div class="search-item-title">${h.title}</div>
+          <div class="search-item-sub">${h.sub}</div>
+        </div>
+      </a>
+    `).join('');
+  }
+  resultsPanel.classList.add('open');
+}
+
+searchInput.addEventListener('input', e => doSearch(e.target.value));
+if (searchMobile) searchMobile.addEventListener('input', e => doSearch(e.target.value));
+document.addEventListener('click', e => {
+  if (!resultsPanel.contains(e.target) && e.target !== searchInput && e.target !== searchMobile) {
+    resultsPanel.classList.remove('open');
+  }
+});
+
+// ── REVEAL ON SCROLL ────────────────────────────────
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Observe dynamically added .reveal elements (cards added after DOM build)
+setTimeout(() => {
+  document.querySelectorAll('.reveal:not(.visible)').forEach(el => observer.observe(el));
+}, 100);
+</script>
+</body>
+</html>
